@@ -113,7 +113,7 @@ This function will cause the current thread to wait until the WIFI code has assi
 
 The default configuration for the stations is:
 
-'''
+```
             .ssid = CONFIG_ESP_WIFI_SSID,
             .password = CONFIG_ESP_WIFI_PASSWORD,
             // authmode sets the minimum required auth mode in order to connect.
@@ -129,7 +129,7 @@ The default configuration for the stations is:
                 .required = false
             },
 
-'''
+```
 
 The most important item here is the authmode. The driver has been setup to connect to AP that supports WPA or better. This is the minimum required. For our purposes, this was fine. A later version might expose the selection in the menuconfig setup. Additionally, scan all channels was selected over fastscan and we select AP's to scan by RSSI and not security settings. These can be changed by editing wifi.c, but should be sufficent in most cases.
 
