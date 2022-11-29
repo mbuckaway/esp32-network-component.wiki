@@ -137,6 +137,9 @@ The most important item here is the authmode. The driver has been setup to conne
 
 First, download the Espressif BluFi app from the Apple Store or the Google Play Store. Both iOS and Android are supported. The BluFi apps are very basic, but they do work to configure the WIFI password.
 
+The WIFI setup is the same as hard coded configuration in code. The exception is that the WIFI credentials are assigned at runtime. This allows CI/CD in github, etc. to be used to build the code if desired without having to share your WIFI password.
+
+The componment selects the appropriate startup depending on the component configuration. BluFi will wait until the user selects a WIFI access point to which to connect. When that is done, the code will continue.  By default, the component will wait for a IP number to be assigned because the code allows the remainder of the code to start. See example code for how this works.
 
 ### LED Callbacks
 
@@ -153,6 +156,8 @@ Usage:
 void (*ptr_green)() = &led_green;
 set_led_connected_callback(ptr_green);
 '''
+
+led_green in this case is a routine to enable the green led.
 
 ## Example Code
 
